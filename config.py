@@ -10,4 +10,4 @@ EMAIL = "abdulgkhadijah@gmail.com"
 BOOKING_URL = ""
 # Paste your Google Apps Script web app URL (ends in /exec). See the README.
 # Until then, the form opens WhatsApp with the message already written.
-FORM_ENDPOINT = ""
+FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxW6SATD-rRzkpjCYB1ceZeybchcA1_ZXatogooIBNcuxKxqzP-eo1Z0VKQltVjPyMQsA/exec"
