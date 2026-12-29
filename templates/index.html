@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ name }}: business websites and workflow automation</title>
+  <meta name="description" content="{{ name }} builds business websites and automates reports, invoices, data entry and follow-ups, in Nigeria and abroad.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="#main">{{ name }}</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero">
+      <div>
+        <h1>Websites that win enquiries. Automation that clears your desk.</h1>
+        <p class="lead">{{ name }} builds business websites and takes repetitive work off your team, for companies in Nigeria and abroad.</p>
+        <p class="actions">
+          <a class="button" href="#contact">Tell us what you need</a>
+          <a href="#services">See what we do</a>
+        </p>
+      </div>
+
+      <div class="ledger" id="ledger">
+        <h2>What changes when a task is automated</h2>
+        <div class="tabs" role="group" aria-label="Choose a task">
+          {% for ex in examples %}
+          <button type="button" data-task="{{ ex.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ ex.name }}</button>
+          {% endfor %}
+        </div>
+        {% for ex in examples %}
+        <div class="task" data-panel="{{ ex.id }}">
+          <div>
+            <h3>By hand</h3>
+            <ul class="manual">{% for s in ex.by_hand %}<li>{{ s }}</li>{% endfor %}</ul>
+          </div>
+          <div>
+            <h3>Automated</h3>
+            <ul class="auto">{% for s in ex.automated %}<li>{{ s }}</li>{% endfor %}</ul>
+          </div>
+        </div>
+        {% endfor %}
+        <p class="note">Illustrative examples, not client projects. Yours is designed around how you already work.</p>
+      </div>
+    </section>
+
+    <section class="band" id="services">
+      <div class="wrap split">
+        <h2>Two things, done properly</h2>
+        <div class="services">
+          <article>
+            <h3>Business websites</h3>
+            <p>A clear, fast site that says what you offer and gives people an easy way to reach you. It is built to read well on a phone.</p>
+          </article>
+          <article>
+            <h3>Workflow automation</h3>
+            <p>Reports, invoices, data entry, and WhatsApp or email follow-ups, handled by software so your team can spend its time on customers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split section" id="process">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Talk</h3><p>You describe your business and the task or website you have in mind.</p></li>
+        <li><h3>Agree the scope</h3><p>You get a written outline of what will be built, the timeline and the cost, before work starts.</p></li>
+        <li><h3>Build and review</h3><p>You see working versions early and say what to change.</p></li>
+        <li><h3>Hand over</h3><p>The finished work goes live, with instructions your team can follow.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap split section">
+      <h2>Who you will work with</h2>
+      <div>
+        <p>{{ name }} is led by a DevOps engineer with a focus on cloud and security. Access to your accounts and customer data is kept to what the job needs.</p>
+        {% if credentials %}
+        <ul class="creds">{% for c in credentials %}<li>{{ c }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap split">
+        <div>
+          <h2>Start a conversation</h2>
+          <p>Say what takes up your time, or what your website should do.</p>
+          <ul class="channels">
+            <li>{% if whatsapp %}<a href="https://wa.me/{{ whatsapp }}" rel="noopener">Message on WhatsApp</a>{% else %}WhatsApp number coming soon{% endif %}</li>
+            <li>{% if email %}<a href="mailto:{{ email }}">{{ email }}</a>{% else %}Email address coming soon{% endif %}</li>
+            <li>{% if booking_url %}<a href="{{ booking_url }}" rel="noopener">Book a call</a>{% else %}Call booking coming soon{% endif %}</li>
+          </ul>
+        </div>
+
+        <form id="enquiry" {% if form_endpoint %}action="{{ form_endpoint }}" method="post"{% endif %} data-whatsapp="{{ whatsapp }}" data-email="{{ email }}">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required>
+          <label for="reply">Email or phone number</label>
+          <input id="reply" name="reply_to" required>
+          <label for="need">What do you need?</label>
+          <select id="need" name="need">
+            <option>A business website</option>
+            <option>Workflow automation</option>
+            <option>Both</option>
+            <option>Not sure yet</option>
+          </select>
+          <label for="message">A few details</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          {% if form_endpoint %}
+          <button class="button" type="submit">Send enquiry</button>
+          {% else %}
+            {% if whatsapp %}<button class="button" type="submit" value="whatsapp">Continue on WhatsApp</button>{% endif %}
+            {% if email %}<button class="button" type="submit" value="email">Continue by email</button>{% endif %}
+            {% if not (whatsapp or email) %}<button class="button" type="submit" disabled>Form not yet active</button>{% endif %}
+          {% endif %}
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">&copy; {{ year }} {{ name }}</footer>
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
