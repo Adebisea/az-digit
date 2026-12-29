@@ -8,13 +8,6 @@ WHATSAPP_NUMBER = "+2349047737124"
 EMAIL = "abdulgkhadijah@gmail.com"
 # Full https link from Calendly, Cal.com or Google Calendar appointment slots.
 BOOKING_URL = ""
-# Optional: a form service endpoint (e.g. Formspree). If empty, the form opens
-# WhatsApp or the visitor's email app with the message already written.
-FORM_ENDPOINT = ""
-
-# Shown in the About section. Set to [] to hide.
-CREDENTIALS = [
-    "Certified Kubernetes Administrator (CKA)",
-    "Kubernetes and Cloud Native Associate (KCNA)",
-    "AWS Solutions Architect",
-]
+# Where the form is sent. FormSubmit emails each enquiry to the address at the end.
+# If empty, the form opens WhatsApp or the visitor's email app instead.
+FORM_ENDPOINT = f"https://formsubmit.co/{EMAIL}"

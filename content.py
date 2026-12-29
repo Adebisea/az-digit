@@ -1,6 +1,5 @@
 """Page copy that is repeated in a list."""
 
-# Illustrative examples of what can be built. They are not past client work.
 EXAMPLES = [
     {
         "id": "invoices",

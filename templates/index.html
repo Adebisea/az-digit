@@ -50,7 +50,6 @@
           </div>
         </div>
         {% endfor %}
-        <p class="note">Illustrative examples, not client projects. Yours is designed around how you already work.</p>
       </div>
     </section>
 
@@ -80,13 +79,11 @@
       </ol>
     </section>
 
-    <section class="wrap split section">
+    <section class="wrap split section" id="team">
       <h2>Who you will work with</h2>
       <div>
-        <p>{{ name }} is led by a DevOps engineer with a focus on cloud and security. Access to your accounts and customer data is kept to what the job needs.</p>
-        {% if credentials %}
-        <ul class="creds">{% for c in credentials %}<li>{{ c }}</li>{% endfor %}</ul>
-        {% endif %}
+        <p>A team of engineers who listen before they build. You do not need technical language: describe the problem the way you would to a colleague.</p>
+        <p>We ask how the work is done today, play back what we heard in plain words, and turn it into something your team can use.</p>
       </div>
     </section>
 
@@ -98,7 +95,7 @@
           <ul class="channels">
             <li>{% if whatsapp %}<a href="https://wa.me/{{ whatsapp }}" rel="noopener">Message on WhatsApp</a>{% else %}WhatsApp number coming soon{% endif %}</li>
             <li>{% if email %}<a href="mailto:{{ email }}">{{ email }}</a>{% else %}Email address coming soon{% endif %}</li>
-            <li>{% if booking_url %}<a href="{{ booking_url }}" rel="noopener">Book a call</a>{% else %}Call booking coming soon{% endif %}</li>
+            <li>{% if booking_url %}<a href="{{ booking_url }}" rel="noopener">Book a call</a>{% else %}<a href="#enquiry">Request a call</a>{% endif %}</li>
           </ul>
         </div>
 
@@ -114,10 +111,17 @@
             <option>Both</option>
             <option>Not sure yet</option>
           </select>
+          <label for="call">Preferred date and time for a call (optional)</label>
+          <input id="call" name="preferred_call_time" type="datetime-local">
+          <label for="zone">Your city or time zone (optional)</label>
+          <input id="zone" name="time_zone">
           <label for="message">A few details</label>
           <textarea id="message" name="message" rows="5" required></textarea>
           {% if form_endpoint %}
+          <input type="hidden" name="_subject" value="New enquiry from the {{ name }} website">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
           <button class="button" type="submit">Send enquiry</button>
+          {% if whatsapp %}<button class="button secondary" type="submit" value="whatsapp">Send on WhatsApp</button>{% endif %}
           {% else %}
             {% if whatsapp %}<button class="button" type="submit" value="whatsapp">Continue on WhatsApp</button>{% endif %}
             {% if email %}<button class="button" type="submit" value="email">Continue by email</button>{% endif %}

@@ -21,3 +21,8 @@ def test_contact_links_appear_when_configured(monkeypatch):
 def test_non_https_booking_link_is_ignored(monkeypatch):
     monkeypatch.setattr(config, "BOOKING_URL", "javascript:alert(1)")
     assert "javascript:alert" not in page()
+
+
+def test_form_posts_to_endpoint(monkeypatch):
+    monkeypatch.setattr(config, "FORM_ENDPOINT", "https://formsubmit.co/hello@example.com")
+    assert 'action="https://formsubmit.co/hello@example.com"' in page()

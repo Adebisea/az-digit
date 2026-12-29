@@ -3,7 +3,7 @@
 Website for Az-digit: business websites and workflow automation. Python (Flask), exported to static files.
 
 ## Edit your details
-Contact details and credentials are in `config.py`. Example automations are in `content.py`.
+Contact details are in `config.py`. Example automations are in `content.py`.
 
 ## Run locally
     python -m venv .venv && source .venv/bin/activate

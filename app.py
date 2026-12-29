@@ -22,7 +22,6 @@ def index():
         email=config.EMAIL.strip(),
         booking_url=https_or_empty(config.BOOKING_URL),
         form_endpoint=https_or_empty(config.FORM_ENDPOINT),
-        credentials=config.CREDENTIALS,
         examples=EXAMPLES,
         year=date.today().year,
     )
