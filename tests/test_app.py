@@ -16,10 +16,11 @@ def test_contact_links_appear_when_configured(monkeypatch):
     html = page()
     assert "https://wa.me/2348000000000" in html
     assert "mailto:hello@example.com" in html
+    assert "tel:+2348000000000" in html
 
 
-def test_non_https_booking_link_is_ignored(monkeypatch):
-    monkeypatch.setattr(config, "BOOKING_URL", "javascript:alert(1)")
+def test_non_https_form_endpoint_is_ignored(monkeypatch):
+    monkeypatch.setattr(config, "FORM_ENDPOINT", "javascript:alert(1)")
     assert "javascript:alert" not in page()
 
 

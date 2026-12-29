@@ -38,7 +38,6 @@ def index():
         version=asset_version(),
         whatsapp="".join(c for c in config.WHATSAPP_NUMBER if c.isdigit()),
         email=config.EMAIL.strip(),
-        booking_url=https_or_empty(config.BOOKING_URL),
         form_endpoint=https_or_empty(config.FORM_ENDPOINT),
         examples=EXAMPLES,
         year=date.today().year,

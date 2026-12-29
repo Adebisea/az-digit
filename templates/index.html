@@ -89,14 +89,13 @@
 
     <section class="contact" id="contact">
       <div class="wrap">
-        <div>
-          <h2>Start a conversation</h2>
+        <h2>Start a conversation</h2>
+        <div class="reach">
           <ul class="channels">
             {% if whatsapp %}<li><a href="https://wa.me/{{ whatsapp }}" rel="noopener" aria-label="Message us on WhatsApp" title="WhatsApp">{{ icon("whatsapp") }}</a></li>{% endif %}
             {% if email %}<li><a href="mailto:{{ email }}" aria-label="Email us" title="{{ email }}">{{ icon("mail") }}</a></li>{% endif %}
-            <li><a href="{{ booking_url or '#enquiry' }}" aria-label="Request a call" title="Request a call">{{ icon("calendar") }}</a></li>
+            {% if whatsapp %}<li><a href="tel:+{{ whatsapp }}" aria-label="Call us" title="Call us">{{ icon("phone") }}</a></li>{% endif %}
           </ul>
-        </div>
 
         <form id="enquiry" {% if form_endpoint %}action="{{ form_endpoint }}" method="post"{% endif %} data-whatsapp="{{ whatsapp }}" data-email="{{ email }}">
           <label for="name">Your name</label>
@@ -120,6 +119,7 @@
           <button class="button" type="submit"{% if not (form_endpoint or whatsapp or email) %} disabled{% endif %}>Send enquiry</button>
           <p id="status" role="status"></p>
         </form>
+        </div>
       </div>
     </section>
   </main>
