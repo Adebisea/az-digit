@@ -94,7 +94,7 @@
           <ul class="channels">
             {% if whatsapp %}<li><a href="https://wa.me/{{ whatsapp }}" rel="noopener" aria-label="Message us on WhatsApp" title="WhatsApp">{{ icon("whatsapp") }}</a></li>{% endif %}
             {% if email %}<li><a href="mailto:{{ email }}" aria-label="Email us" title="{{ email }}">{{ icon("mail") }}</a></li>{% endif %}
-            {% if whatsapp %}<li><a href="tel:+{{ whatsapp }}" aria-label="Call us" title="Call us">{{ icon("phone") }}</a></li>{% endif %}
+            {% if whatsapp %}<li><a href="tel:+{{ whatsapp }}" aria-label="Call +{{ whatsapp }}" title="+{{ whatsapp }}">{{ icon("phone") }}</a></li>{% endif %}
           </ul>
 
         <form id="enquiry" {% if form_endpoint %}action="{{ form_endpoint }}" method="post"{% endif %} data-whatsapp="{{ whatsapp }}" data-email="{{ email }}">
