@@ -15,3 +15,13 @@ Contact details are in `config.py`. Example automations are in `content.py`.
 ## Publish
 In GitHub: Settings > Pages > Build and deployment > Source: **GitHub Actions**.
 Every push to `main` then tests, builds and deploys the site.
+
+## Enquiry form (Google Sheet, email, WhatsApp)
+1. Create a Google Sheet. Open Extensions > Apps Script and paste in `apps-script/Code.gs`.
+2. Project Settings > Script Properties: add `NOTIFY_EMAIL`, and for WhatsApp `WHATSAPP_PHONE` and `CALLMEBOT_APIKEY`.
+3. In the editor, run `testSubmission` once and allow the permissions. Check the sheet and your inbox.
+4. Deploy > New deployment > Web app. Execute as **Me**, who has access **Anyone**.
+5. Paste the `/exec` URL into `FORM_ENDPOINT` in `config.py` and commit.
+
+For Excel: File > Download > Microsoft Excel. After editing the script, deploy a new version.
+WhatsApp key: see https://www.callmebot.com/blog/free-api-whatsapp-messages/ (personal use only).

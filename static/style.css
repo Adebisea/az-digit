@@ -66,8 +66,6 @@ form { display: flex; flex-direction: column; gap: .35rem; }
 label { font-weight: 500; margin-top: .7rem; }
 input, select, textarea { width: 100%; font: inherit; color: inherit; background: var(--white); border: 1px solid #9aa9ae; border-radius: 3px; padding: .65rem .75rem; }
 form .button { align-self: flex-start; margin-top: 1rem; }
-form .secondary { margin-top: .5rem; background: none; color: var(--green); }
-form .secondary:hover { color: var(--white); }
 footer { padding-block: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 
 @media (max-width: 860px) {

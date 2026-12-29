@@ -117,16 +117,9 @@
           <input id="zone" name="time_zone">
           <label for="message">A few details</label>
           <textarea id="message" name="message" rows="5" required></textarea>
-          {% if form_endpoint %}
-          <input type="hidden" name="_subject" value="New enquiry from the {{ name }} website">
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
-          <button class="button" type="submit">Send enquiry</button>
-          {% if whatsapp %}<button class="button secondary" type="submit" value="whatsapp">Send on WhatsApp</button>{% endif %}
-          {% else %}
-            {% if whatsapp %}<button class="button" type="submit" value="whatsapp">Continue on WhatsApp</button>{% endif %}
-            {% if email %}<button class="button" type="submit" value="email">Continue by email</button>{% endif %}
-            {% if not (whatsapp or email) %}<button class="button" type="submit" disabled>Form not yet active</button>{% endif %}
-          {% endif %}
+          <button class="button" type="submit"{% if not (form_endpoint or whatsapp or email) %} disabled{% endif %}>Send enquiry</button>
+          <p id="status" role="status"></p>
         </form>
       </div>
     </section>

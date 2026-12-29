@@ -24,5 +24,5 @@ def test_non_https_booking_link_is_ignored(monkeypatch):
 
 
 def test_form_posts_to_endpoint(monkeypatch):
-    monkeypatch.setattr(config, "FORM_ENDPOINT", "https://formsubmit.co/hello@example.com")
-    assert 'action="https://formsubmit.co/hello@example.com"' in page()
+    monkeypatch.setattr(config, "FORM_ENDPOINT", "https://script.google.com/macros/s/x/exec")
+    assert 'action="https://script.google.com/macros/s/x/exec"' in page()
