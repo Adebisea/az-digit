@@ -91,11 +91,10 @@
       <div class="wrap split">
         <div>
           <h2>Start a conversation</h2>
-          <p>Say what takes up your time, or what your website should do.</p>
           <ul class="channels">
-            <li>{% if whatsapp %}<a href="https://wa.me/{{ whatsapp }}" rel="noopener">Message on WhatsApp</a>{% else %}WhatsApp number coming soon{% endif %}</li>
-            <li>{% if email %}<a href="mailto:{{ email }}">{{ email }}</a>{% else %}Email address coming soon{% endif %}</li>
-            <li>{% if booking_url %}<a href="{{ booking_url }}" rel="noopener">Book a call</a>{% else %}<a href="#enquiry">Request a call</a>{% endif %}</li>
+            {% if whatsapp %}<li><a href="https://wa.me/{{ whatsapp }}" rel="noopener" aria-label="Message us on WhatsApp" title="WhatsApp"><span style="-webkit-mask-image: url('{{ url_for('static', filename='icons/whatsapp.svg') }}'); mask-image: url('{{ url_for('static', filename='icons/whatsapp.svg') }}')"></span></a></li>{% endif %}
+            {% if email %}<li><a href="mailto:{{ email }}" aria-label="Email us" title="{{ email }}"><span style="-webkit-mask-image: url('{{ url_for('static', filename='icons/mail.svg') }}'); mask-image: url('{{ url_for('static', filename='icons/mail.svg') }}')"></span></a></li>{% endif %}
+            <li><a href="{{ booking_url or '#enquiry' }}" aria-label="Request a call" title="Request a call"><span style="-webkit-mask-image: url('{{ url_for('static', filename='icons/calendar.svg') }}'); mask-image: url('{{ url_for('static', filename='icons/calendar.svg') }}')"></span></a></li>
           </ul>
         </div>
 
@@ -123,6 +122,14 @@
         </form>
       </div>
     </section>
+  </main>
+
+  <div role="status">
+    <div class="toast" id="toast" hidden>
+      <p id="toast-text"></p>
+      <button type="button" id="toast-close" aria-label="Close">&times;</button>
+    </div>
+  </div>
   </main>
 
   <footer class="wrap">&copy; {{ year }} {{ name }}</footer>

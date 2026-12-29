@@ -13,7 +13,13 @@ if (tabs.length) show(tabs[0].dataset.task);
 // One button. With an endpoint, the script behind it delivers everywhere.
 // Without one, the message opens in WhatsApp (or email).
 const form = document.getElementById("enquiry");
-const note = document.getElementById("status");
+const toast = document.getElementById("toast");
+const toastText = document.getElementById("toast-text");
+document.getElementById("toast-close").addEventListener("click", () => (toast.hidden = true));
+function notify(message) {
+  toastText.textContent = message;
+  toast.hidden = false;
+}
 const button = form.querySelector("button");
 
 form.addEventListener("submit", async (event) => {
@@ -21,16 +27,18 @@ form.addEventListener("submit", async (event) => {
   const endpoint = form.getAttribute("action");
   if (endpoint) {
     button.disabled = true;
-    note.textContent = "Sending...";
+    toast.hidden = true;
+    button.textContent = "Sending...";
     try {
       const response = await fetch(endpoint, { method: "POST", body: new URLSearchParams(new FormData(form)) });
       if (!(await response.json()).ok) throw new Error("rejected");
       form.reset();
-      note.textContent = "Sent. We will be in touch.";
+      notify("Sent. We'll get in touch soon.");
     } catch {
-      note.textContent = "We could not confirm that was sent. Please message us on WhatsApp or email.";
+      notify("We could not confirm that was sent. Please message us on WhatsApp or email.");
     }
     button.disabled = false;
+    button.textContent = "Send enquiry";
     return;
   }
   const data = new FormData(form);
