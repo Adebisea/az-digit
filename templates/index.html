@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=version) }}">
 </head>
 <body>
   <header class="wrap top">
@@ -88,13 +88,13 @@
     </section>
 
     <section class="contact" id="contact">
-      <div class="wrap split">
+      <div class="wrap">
         <div>
           <h2>Start a conversation</h2>
           <ul class="channels">
-            {% if whatsapp %}<li><a href="https://wa.me/{{ whatsapp }}" rel="noopener" aria-label="Message us on WhatsApp" title="WhatsApp"><span style="-webkit-mask-image: url('{{ url_for('static', filename='icons/whatsapp.svg') }}'); mask-image: url('{{ url_for('static', filename='icons/whatsapp.svg') }}')"></span></a></li>{% endif %}
-            {% if email %}<li><a href="mailto:{{ email }}" aria-label="Email us" title="{{ email }}"><span style="-webkit-mask-image: url('{{ url_for('static', filename='icons/mail.svg') }}'); mask-image: url('{{ url_for('static', filename='icons/mail.svg') }}')"></span></a></li>{% endif %}
-            <li><a href="{{ booking_url or '#enquiry' }}" aria-label="Request a call" title="Request a call"><span style="-webkit-mask-image: url('{{ url_for('static', filename='icons/calendar.svg') }}'); mask-image: url('{{ url_for('static', filename='icons/calendar.svg') }}')"></span></a></li>
+            {% if whatsapp %}<li><a href="https://wa.me/{{ whatsapp }}" rel="noopener" aria-label="Message us on WhatsApp" title="WhatsApp">{{ icon("whatsapp") }}</a></li>{% endif %}
+            {% if email %}<li><a href="mailto:{{ email }}" aria-label="Email us" title="{{ email }}">{{ icon("mail") }}</a></li>{% endif %}
+            <li><a href="{{ booking_url or '#enquiry' }}" aria-label="Request a call" title="Request a call">{{ icon("calendar") }}</a></li>
           </ul>
         </div>
 
@@ -133,6 +133,6 @@
   </main>
 
   <footer class="wrap">&copy; {{ year }} {{ name }}</footer>
-  <script src="{{ url_for('static', filename='main.js') }}"></script>
+  <script src="{{ url_for('static', filename='main.js', v=version) }}"></script>
 </body>
 </html>
