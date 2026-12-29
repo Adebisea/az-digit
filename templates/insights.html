@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Insights{% endblock %}
+{% block description %}Articles, research and practical guidance.{% endblock %}
+{% block content %}
+<section class="wrap intro">
+  <h1>Insights</h1>
+  <p class="lead">Articles, research and practical guidance.</p>
+</section>
+<section class="wrap section">
+  {% for a in articles %}<article><h2><a href="{{ url_for('insight', slug=a.slug) }}">{{ a.title }}</a></h2><p>{{ a.summary }}</p></article>
+  {% else %}<p>No articles have been published yet.</p>{% endfor %}
+</section>
+{% endblock %}

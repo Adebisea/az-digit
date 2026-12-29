@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Contact and Book a Consultation{% endblock %}
+{% block description %}Make an enquiry, book a consultation or request a business diagnostic.{% endblock %}
+{% block content %}
+<section class="contact">
+  <div class="wrap">
+    <h1>Start a conversation</h1>
+    {% if booking_url %}<p><a class="button" href="{{ booking_url }}" rel="noopener">Book a Consultation</a></p>{% endif %}
+        <div class="reach">
+          <ul class="channels">
+            {% if whatsapp %}<li><a href="https://wa.me/{{ whatsapp }}" rel="noopener" aria-label="Message us on WhatsApp" title="WhatsApp">{{ icon("whatsapp") }}</a></li>{% endif %}
+            {% if email %}<li><a href="mailto:{{ email }}" aria-label="Email us" title="{{ email }}">{{ icon("mail") }}</a></li>{% endif %}
+            {% if whatsapp %}<li><a href="tel:+{{ whatsapp }}" aria-label="Call +{{ whatsapp }}" title="+{{ whatsapp }}">{{ icon("phone") }}</a></li>{% endif %}
+          </ul>
+
+        <form id="enquiry" {% if form_endpoint %}action="{{ form_endpoint }}" method="post"{% endif %} data-whatsapp="{{ whatsapp }}" data-email="{{ email }}">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" required>
+          <label for="reply">Email or phone number</label>
+          <input id="reply" name="reply_to" required>
+          <label for="org">Business name (optional)</label>
+          <input id="org" name="organisation" autocomplete="organization">
+          <label for="need">How can we help?</label>
+          <select id="need" name="need">
+            {% for key, label in needs.items() %}<option data-key="{{ key }}"{% if key == "enquiry" %} selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+          <label for="call">Preferred date and time for a call (optional)</label>
+          <input id="call" name="preferred_call_time" type="datetime-local">
+          <label for="zone">Your city or time zone (optional)</label>
+          <input id="zone" name="time_zone">
+          <label for="message">A few details</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <label class="consent"><input type="checkbox" name="consent" value="Yes" required> <span>I agree that {{ name }} may use these details to respond to my enquiry, as described in the <a href="{{ url_for('privacy') }}">privacy notice</a>.</span></label>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+          <button class="button" type="submit"{% if not (form_endpoint or whatsapp or email) %} disabled{% endif %}>Send enquiry</button>
+          <p id="status" role="status"></p>
+        </form>
+        </div>
+  </div>
+</section>
+{% endblock %}

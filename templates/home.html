@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Business Transformation Consultancy{% endblock %}
+{% block description %}We help SMEs scale by improving processes, automating workflows, building the right digital tools and using data to make better decisions.{% endblock %}
+{% block content %}
+<section class="wrap intro">
+  <h1>We help growing businesses work better and decide with confidence.</h1>
+  <p class="lead">{{ name }} is a business transformation consultancy. We help SMEs scale by improving processes, automating workflows, building the right digital tools and using data to make better decisions.</p>
+  <p class="actions">
+    <a class="button" href="{{ booking_url or url_for('contact') ~ '?need=consultation' }}">Book a Consultation</a>
+    <a href="{{ url_for('contact') }}?need=diagnostic">Request a Business Diagnostic</a>
+  </p>
+</section>
+<section class="wrap split section">
+  <h2>Sound familiar?</h2>
+  <ul class="lines">{% for c in challenges %}<li>{{ c }}</li>{% endfor %}</ul>
+</section>
+<section class="wrap split section">
+  <h2>What we do</h2>
+  <div class="services">
+    {% for s in services %}
+    <article><h3><a href="{{ url_for('services') }}#{{ s.id }}">{{ s.name }}</a></h3><p>{{ s.summary }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+{% include "_cta.html" %}
+{% endblock %}

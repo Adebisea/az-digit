@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Privacy notice{% endblock %}
+{% block description %}How we use the details you send us.{% endblock %}
+{% block content %}
+<section class="wrap intro">
+  <h1>Privacy notice</h1>
+  <p class="lead">What happens to the details you send through this website.</p>
+</section>
+<section class="wrap section prose">
+  <h2>What we collect</h2>
+  <p>What you enter in the enquiry form: your name, contact details, business name, the help you need, any preferred call time and your message. Please do not include sensitive personal information.</p>
+  <h2>Why we use it</h2>
+  <p>To reply to you, arrange consultations and prepare any work you ask for. We rely on the consent you give on the form. We do not sell your details.</p>
+  <h2>Who handles it</h2>
+  <p>Form entries are processed and stored using Google services (Apps Script, Sheets and email), which may hold data outside your country. We may also send ourselves a WhatsApp alert containing your name and the help requested, through a third-party messaging service. The site is hosted on GitHub Pages and loads fonts from Google, and both may log your IP address.{% if analytics %} We count visits with GoatCounter, which does not use cookies.{% endif %}</p>
+  <h2>How long we keep it</h2>
+  <p>As long as needed to deal with your enquiry and any work that follows. You can ask us to delete it.</p>
+  <h2>Your choices</h2>
+  <p>You may ask to see, correct or delete your details, or withdraw your consent, {% if email %}by emailing <a href="mailto:{{ email }}">{{ email }}</a>{% else %}by contacting us{% endif %}. You may also complain to your data protection authority; in Nigeria this is the Nigeria Data Protection Commission.</p>
+</section>
+{% endblock %}

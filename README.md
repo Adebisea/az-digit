@@ -1,9 +1,11 @@
 # az-digit
 
-Website for Az-digit: business websites and workflow automation. Python (Flask), exported to static files.
+Website for AZDIGIT GROUP, a business transformation consultancy. Python (Flask), exported to static files.
 
 ## Edit your details
-Contact details are in `config.py`. Example automations are in `content.py`.
+Contact details, booking link and analytics code are in `config.py`. Services, steps, founder profile
+and other lists are in `content.py`. Articles are Markdown files in `content/insights/`. Headings and
+paragraphs are in `templates/`. All can be edited on GitHub in the browser. See `docs/handover.md`.
 
 ## Run locally
     python -m venv .venv && source .venv/bin/activate
@@ -25,3 +27,5 @@ Every push to `main` then tests, builds and deploys the site.
 
 For Excel: File > Download > Microsoft Excel. After editing the script, deploy a new version.
 WhatsApp key: see https://www.callmebot.com/blog/free-api-whatsapp-messages/ (personal use only).
+
+After updating `Code.gs`: Deploy > Manage deployments > edit > Version: New version > Deploy. The URL stays the same.

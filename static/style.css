@@ -86,3 +86,22 @@ footer { padding-block: 1.5rem; border-top: 1px solid var(--line); color: var(--
   .task, .services { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: .5rem; background: var(--white); padding: .5rem; }
+nav { flex-wrap: wrap; gap: .5rem 1.4rem; }
+nav a[aria-current="page"] { border-bottom: 2px solid var(--brass); }
+.intro { padding-block: 4rem; border-bottom: 1px solid var(--line); }
+.intro h1 { max-width: 22ch; }
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li { padding: .55rem 0; border-top: 1px solid var(--line); }
+.columns { columns: 2 14rem; column-gap: 2rem; }
+.columns li { break-inside: avoid; }
+.band .button.light { background: var(--white); border-color: var(--white); color: var(--ink); }
+.band a { color: var(--white); }
+.services h3 a { color: inherit; }
+.consent { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; font-size: .9rem; }
+.consent input { width: auto; margin-top: .35rem; }
+.contact h1 { font-size: 2.2rem; }
+.prose h2 { font-size: 1.35rem; margin-top: 1.5rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }

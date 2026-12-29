@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Business Growth and Digital Readiness Assessment{% endblock %}
+{% block description %}A consultant-led assessment to find gaps, opportunities and practical priorities.{% endblock %}
+{% block content %}
+<section class="wrap intro">
+  <h1>Business Growth and Digital Readiness Assessment</h1>
+  <p class="lead">A consultant-led look at where your business stands, where the gaps and opportunities are, and what to do first.</p>
+</section>
+<section class="wrap split section">
+  <h2>Who it is for</h2>
+  <p>Start-ups and small and medium-sized businesses, particularly established SMEs facing operational, growth or performance challenges.</p>
+</section>
+<section class="wrap split section">
+  <h2>What we may examine</h2>
+  <div><p>The scope is shaped around your business.</p><ul class="lines columns">{% for x in assessed %}<li>{{ x }}</li>{% endfor %}</ul></div>
+</section>
+<section class="wrap split section">
+  <h2>What you gain</h2>
+  <ul class="lines"><li>A clear picture of your current position</li><li>The main gaps and opportunities</li><li>Practical priorities for what comes next</li></ul>
+</section>
+<section class="wrap split section">
+  <h2>How to book</h2>
+  <div><p>Send a request with a little about your business. We will reply to agree the scope and a time.</p>
+  <p><a class="button" href="{{ url_for('contact') }}?need=diagnostic">Request a Business Diagnostic</a></p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+<section class="band">
+  <div class="wrap">
+    <h2>Not sure where to start?</h2>
+    <p>The Business Growth and Digital Readiness Assessment shows where you stand and what to do first.</p>
+    <p class="actions">
+      <a class="button light" href="{{ url_for('contact') }}?need=diagnostic">Request a Business Diagnostic</a>
+      <a class="button light" href="{{ booking_url or url_for('contact') ~ '?need=consultation' }}">Book a Consultation</a>
+      <a href="{{ url_for('contact') }}?need=enquiry">Make an Enquiry</a>
+    </p>
+  </div>
+</section>

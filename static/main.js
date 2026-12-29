@@ -13,6 +13,9 @@ if (tabs.length) show(tabs[0].dataset.task);
 // One button. With an endpoint, the script behind it delivers everywhere.
 // Without one, the message opens in WhatsApp (or email).
 const form = document.getElementById("enquiry");
+if (form) setUpForm();
+
+function setUpForm() {
 const toast = document.getElementById("toast");
 const toastText = document.getElementById("toast-text");
 document.getElementById("toast-close").addEventListener("click", () => (toast.hidden = true));
@@ -42,10 +45,16 @@ form.addEventListener("submit", async (event) => {
     return;
   }
   const data = new FormData(form);
-  const text = `Name: ${data.get("name")}\nContact: ${data.get("reply_to")}\nNeed: ${data.get("need")}\nPreferred call: ${data.get("preferred_call_time").replace("T", " ") || "not given"} ${data.get("time_zone")}\n\n${data.get("message")}`;
+  const text = `Name: ${data.get("name")}\nContact: ${data.get("reply_to")}\nBusiness: ${data.get("organisation") || "not given"}\nNeed: ${data.get("need")}\nPreferred call: ${data.get("preferred_call_time").replace("T", " ") || "not given"} ${data.get("time_zone")}\n\n${data.get("message")}`;
   if (form.dataset.whatsapp) {
     window.location.href = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`;
   } else if (form.dataset.email) {
     window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(text)}`;
   }
 });
+}
+
+// "?need=diagnostic" on a link preselects that option.
+const wanted = new URLSearchParams(window.location.search).get("need");
+const option = [...document.querySelectorAll("#need option")].find((o) => o.dataset.key === wanted);
+if (option) option.selected = true;

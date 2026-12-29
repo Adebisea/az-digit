@@ -5,8 +5,8 @@
  *   WHATSAPP_PHONE   your number with country code
  *   CALLMEBOT_APIKEY key sent to you by CallMeBot
  */
-const FIELDS = ['name', 'reply_to', 'need', 'preferred_call_time', 'time_zone', 'message'];
-const HEADINGS = ['Received', 'Name', 'Contact', 'Need', 'Preferred call', 'Time zone', 'Message'];
+const FIELDS = ['name', 'reply_to', 'need', 'preferred_call_time', 'time_zone', 'message', 'organisation', 'consent'];
+const HEADINGS = ['Received', 'Name', 'Contact', 'Need', 'Preferred call', 'Time zone', 'Message', 'Business', 'Consent'];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -20,6 +20,7 @@ function doPost(e) {
   try {
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
     if (sheet.getLastRow() === 0) sheet.appendRow(HEADINGS);
+    else sheet.getRange(1, 1, 1, HEADINGS.length).setValues([HEADINGS]); // adds new headings
     sheet.appendRow([new Date()].concat(FIELDS.map(function (f) { return asText(d[f]); })));
   } finally {
     lock.releaseLock();

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block description %}Our purpose, approach and values.{% endblock %}
+{% block content %}
+<section class="wrap intro">
+  <h1>About {{ name }}</h1>
+  <p class="lead">We help businesses identify opportunities, overcome operational challenges and achieve sustainable growth through better processes, digital solutions, AI and business intelligence.</p>
+</section>
+<section class="wrap split section">
+  <h2>Our approach</h2>
+  <div>
+    <p>We combine strategic advice with practical implementation: understand the business, diagnose the issues, recommend a solution, support implementation and review the results.</p>
+    <p>{{ name }} is founder-led. We lead the client relationship, diagnostics, solution design, consultancy and project oversight, and bring in external specialists and delivery partners when the work requires it.</p>
+  </div>
+</section>
+<section class="wrap split section">
+  <h2>What we value</h2>
+  <div class="services">{% for title, text in values %}<article><h3>{{ title }}</h3><p>{{ text }}</p></article>{% endfor %}</div>
+</section>
+{% if founder.name %}
+<section class="wrap split section">
+  <h2>{{ founder.role }}</h2>
+  <div>
+    <h3>{{ founder.name }}</h3>
+    {% for p in founder.bio %}<p>{{ p }}</p>{% endfor %}
+    {% if founder.experience %}<ul class="lines">{% for e in founder.experience %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+</section>
+{% endif %}
+{% include "_cta.html" %}
+{% endblock %}
