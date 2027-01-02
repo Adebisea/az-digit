@@ -4,7 +4,7 @@ import config
 import insights
 from app import app
 
-PAGES = ["/", "/about/", "/services/", "/business-diagnostics/", "/how-we-work/",
+PAGES = ["/", "/about/", "/services/", "/business-diagnostics/",
          "/insights/", "/contact/", "/privacy/", "/sitemap.xml"]
 
 

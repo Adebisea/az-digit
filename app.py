@@ -63,17 +63,12 @@ def about():
 
 @app.route("/services/")
 def services():
-    return render_template("services.html", services=content.SERVICES)
+    return render_template("services.html", services=content.SERVICES, steps=content.STEPS)
 
 
 @app.route("/business-diagnostics/")
 def diagnostics():
     return render_template("diagnostics.html", assessed=content.ASSESSED)
-
-
-@app.route("/how-we-work/")
-def how_we_work():
-    return render_template("how.html", steps=content.STEPS)
 
 
 @app.route("/insights/")
@@ -101,7 +96,7 @@ def privacy():
 
 @app.route("/sitemap.xml")
 def sitemap():
-    pages = ["home", "about", "services", "diagnostics", "how_we_work", "contact", "privacy"]
+    pages = ["home", "about", "services", "diagnostics", "contact", "privacy"]
     paths = [url_for_path(p) for p in pages]
     if insights.load():
         paths += ["/insights/"] + [f"/insights/{a['slug']}/" for a in insights.load()]

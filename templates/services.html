@@ -17,5 +17,9 @@
   </div>
 </section>
 {% endfor %}
+<section class="wrap section" id="how-we-work">
+  <h2>How we work</h2>
+  <ol class="flow">{% for title, text in steps %}<li><strong>{{ title }}</strong><span>{{ text }}</span></li>{% endfor %}</ol>
+</section>
 {% include "_cta.html" %}
 {% endblock %}

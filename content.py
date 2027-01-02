@@ -50,13 +50,13 @@ ASSESSED = [
 ]
 
 STEPS = [
-    ("Discover", "We learn about your business, your goals and what prompted you to get in touch."),
-    ("Investigate", "We gather the facts: how work is done today, and what the figures show."),
-    ("Diagnose", "We identify the underlying issues and where the opportunities are."),
-    ("Strategise", "We agree priorities and recommend a practical way forward."),
-    ("Design", "We shape the solution, with its scope, timeline and cost."),
-    ("Deliver", "We support implementation, bringing in specialists where the work calls for it."),
-    ("Optimise", "We review the results and improve what can be better."),
+    ("Discover", "Your business and goals"),
+    ("Investigate", "How work is done today"),
+    ("Diagnose", "Issues and opportunities"),
+    ("Strategise", "Priorities and direction"),
+    ("Design", "Scope, timeline and cost"),
+    ("Deliver", "Putting it into practice"),
+    ("Optimise", "Review and improve"),
 ]
 
 VALUES = [

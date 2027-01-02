@@ -21,7 +21,7 @@
   <header class="wrap top">
     <a class="brand" href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='brand/logo-reversed.svg') }}" alt="{{ name }}"></a>
     <nav aria-label="Main">
-      {% set links = [('about','About'), ('services','Services'), ('diagnostics','Business Diagnostics'), ('how_we_work','How We Work')] %}
+      {% set links = [('about','About'), ('services','Services'), ('diagnostics','Business Diagnostics')] %}
       {% if has_insights %}{% set links = links + [('insight_list','Insights')] %}{% endif %}
       {% for endpoint, label in links + [('contact','Contact')] %}
       <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
