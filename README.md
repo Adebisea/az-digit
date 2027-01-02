@@ -32,7 +32,9 @@ After updating `Code.gs`: Deploy > Manage deployments > edit > Version: New vers
 
 `SITE_URL` in `config.py` is used to build every link. Change it in the same commit as any domain move.
 
-## Publish to Hostinger
-Add repository secrets `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`, then run
-Actions > Publish to Hostinger > Run workflow. It builds for https://azdigitgroup.com and
-uploads to the web folder. It overwrites files with the same names and deletes nothing.
+## Publish to Hostinger (subdomain only)
+The main site, azdigitgroup.com, is separate and must not be touched.
+1. Create the subdomain in hPanel, then an FTP account limited to that subdomain's folder.
+2. In GitHub add secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` and the variable
+   `SITE_URL` (for example `https://it.azdigitgroup.com`).
+3. Run Actions > Publish to Hostinger. The folder should be empty the first time.
