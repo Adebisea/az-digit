@@ -146,3 +146,6 @@ footer { border-top-color: var(--gold); }
 .next ol { margin: 0; padding-left: 1.2rem; }
 .next li { margin-bottom: .5rem; }
 @media (max-width: 960px) { .next { display: none; } }
+.intro h2 { font-size: 1.35rem; margin-top: 1.5rem; }
+article.intro { border-bottom: 0; }
+article.intro li { max-width: 62ch; margin-bottom: .4rem; }
