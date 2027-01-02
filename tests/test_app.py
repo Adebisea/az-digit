@@ -5,7 +5,7 @@ import insights
 from app import app
 
 PAGES = ["/", "/about/", "/services/", "/business-diagnostics/",
-         "/insights/", "/contact/", "/privacy/", "/sitemap.xml"]
+         "/insights/", "/contact/", "/privacy/", "/sitemap.xml", "/robots.txt", "/404.html"]
 
 
 def page(path="/contact/"):
@@ -44,3 +44,7 @@ def test_drafts_are_not_published(tmp_path):
 def test_contact_page_has_confirmation_popup():
     html = page()
     assert 'id="toast"' in html and 'id="toast-close"' in html
+
+
+def test_unknown_page_returns_404():
+    assert app.test_client().get("/nope/").status_code == 404

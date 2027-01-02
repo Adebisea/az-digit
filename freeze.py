@@ -2,10 +2,12 @@
 
 from flask_frozen import Freezer
 
+import config
 import insights
 from app import app
 
-app.config["FREEZER_RELATIVE_URLS"] = True  # works under /az-digit/ on GitHub Pages
+# Links are built from SITE_URL, so update it in config.py if the address changes.
+app.config["FREEZER_BASE_URL"] = config.SITE_URL
 freezer = Freezer(app)
 
 @freezer.register_generator

@@ -94,6 +94,21 @@ def privacy():
     return render_template("privacy.html")
 
 
+@app.route("/404.html")
+def not_found():
+    return render_template("404.html")
+
+
+@app.errorhandler(404)
+def page_not_found(_error):
+    return render_template("404.html"), 404
+
+
+@app.route("/robots.txt")
+def robots():
+    return Response(f"User-agent: *\nAllow: /\nSitemap: {config.SITE_URL.rstrip('/')}/sitemap.xml\n", mimetype="text/plain")
+
+
 @app.route("/sitemap.xml")
 def sitemap():
     pages = ["home", "about", "services", "diagnostics", "contact", "privacy"]

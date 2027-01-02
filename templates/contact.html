@@ -15,11 +15,11 @@
 
         <form id="enquiry" {% if form_endpoint %}action="{{ form_endpoint }}" method="post"{% endif %} data-whatsapp="{{ whatsapp }}" data-email="{{ email }}">
           <label for="name">Name</label>
-          <input id="name" name="name" autocomplete="name" required>
+          <input id="name" name="name" autocomplete="name" maxlength="100" required>
           <label for="reply">Email or phone number</label>
-          <input id="reply" name="reply_to" required>
+          <input id="reply" name="reply_to" maxlength="200" required>
           <label for="org">Business name (optional)</label>
-          <input id="org" name="organisation" autocomplete="organization">
+          <input id="org" name="organisation" autocomplete="organization" maxlength="150">
           <label for="need">How can we help?</label>
           <select id="need" name="need">
             {% for key, label in needs.items() %}<option data-key="{{ key }}"{% if key == "enquiry" %} selected{% endif %}>{{ label }}</option>{% endfor %}
@@ -27,14 +27,22 @@
           <label for="call">Preferred date and time for a call (optional)</label>
           <input id="call" name="preferred_call_time" type="datetime-local">
           <label for="zone">Your city or time zone (optional)</label>
-          <input id="zone" name="time_zone">
+          <input id="zone" name="time_zone" maxlength="80">
           <label for="message">A few details</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
+          <textarea id="message" name="message" rows="5" maxlength="2000" required></textarea>
           <label class="consent"><input type="checkbox" name="consent" value="Yes" required> <span>I agree that {{ name }} may use these details to respond to my enquiry, as described in the <a href="{{ url_for('privacy') }}">privacy notice</a>.</span></label>
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
           <button class="button" type="submit"{% if not (form_endpoint or whatsapp or email) %} disabled{% endif %}>Send enquiry</button>
           <p id="status" role="status"></p>
         </form>
+        <aside class="next">
+          <h2>What happens next</h2>
+          <ol>
+            <li>We read your message.</li>
+            <li>We get in touch to understand what you need.</li>
+            <li>We agree the next step with you.</li>
+          </ol>
+        </aside>
         </div>
   </div>
 </section>

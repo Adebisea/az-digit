@@ -72,6 +72,7 @@ FOUNDER = {
     "name": "Abdulazeez Oluti",
     "role": "Founder & Principal Consultant",
     "photo": "",
+    "headings": {"0": "Profile", "2": "Research", "3": "Consultancy and training", "4": "Programme delivery", "6": "AZDIGIT GROUP"},
     "bio": [
         "Abdulazeez Oluti is a business transformation consultant and project controls specialist whose experience spans economics, business research, business intelligence, strategic development, digital solutions and infrastructure programme delivery.",
         "With a BSc in Economics from Lead City University, Nigeria, and an MSc in Economics from Near East University, Northern Cyprus, Abdulazeez brings an analytical, commercially minded and evidence-led approach to helping organisations understand their challenges, improve performance and identify opportunities for sustainable growth.",

@@ -136,3 +136,13 @@ footer { border-top-color: var(--gold); }
   .flow { grid-template-columns: 1fr; gap: 2rem; max-width: 22rem; margin-inline: auto; }
   .flow li + li::before { content: "\2193"; right: auto; left: 0; width: 100%; top: -1.9rem; }
 }
+
+[id] { scroll-margin-top: 1rem; }
+.jump { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; padding-block: 1.2rem; border-bottom: 1px solid var(--line); font-size: .95rem; }
+.section h3:not(:first-child) { margin-top: 1.6rem; }
+.services h3:not(:first-child) { margin-top: 0; }
+.next { flex: 0 1 17rem; margin-left: auto; border-top: 3px solid var(--gold); background: var(--tint); padding: 1.4rem; }
+.next h2 { font-size: 1.25rem; }
+.next ol { margin: 0; padding-left: 1.2rem; }
+.next li { margin-bottom: .5rem; }
+@media (max-width: 960px) { .next { display: none; } }

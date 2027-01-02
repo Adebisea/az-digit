@@ -29,3 +29,5 @@ For Excel: File > Download > Microsoft Excel. After editing the script, deploy a
 WhatsApp key: see https://www.callmebot.com/blog/free-api-whatsapp-messages/ (personal use only).
 
 After updating `Code.gs`: Deploy > Manage deployments > edit > Version: New version > Deploy. The URL stays the same.
+
+`SITE_URL` in `config.py` is used to build every link. Change it in the same commit as any domain move.

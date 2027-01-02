@@ -14,6 +14,10 @@ function notify(message) {
   toast.hidden = false;
 }
 const button = form.querySelector("button");
+// No call times in the past.
+const when = document.getElementById("call");
+const now = new Date();
+when.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -23,7 +27,7 @@ form.addEventListener("submit", async (event) => {
     toast.hidden = true;
     button.textContent = "Sending...";
     try {
-      const response = await fetch(endpoint, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+      const response = await fetch(endpoint, { method: "POST", body: new URLSearchParams(new FormData(form)), signal: AbortSignal.timeout(30000) });
       if (!(await response.json()).ok) throw new Error("rejected");
       form.reset();
       notify("Sent. We'll get in touch soon.");

@@ -41,7 +41,9 @@ function sendEmail(d) {
   const to = setting('NOTIFY_EMAIL');
   if (!to) return;
   const body = FIELDS.map(function (f, i) { return HEADINGS[i + 1] + ': ' + d[f]; }).join('\n');
-  MailApp.sendEmail(to, 'New website enquiry', body);
+  const options = { name: 'AZDIGIT website' };
+  if (/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(d.reply_to)) options.replyTo = d.reply_to;
+  MailApp.sendEmail(to, 'New website enquiry: ' + d.need.slice(0, 60), body, options);
 }
 
 function sendWhatsApp(d) {

@@ -27,7 +27,10 @@
   </div>
   <div>
     {% include "_figures.html" %}
-    {% for p in founder.bio %}<p>{{ p }}</p>{% endfor %}
+    {% for p in founder.bio %}
+    {% set heading = founder.headings.get(loop.index0|string) %}{% if heading %}<h3>{{ heading }}</h3>{% endif %}
+    <p>{{ p }}</p>
+    {% endfor %}
   </div>
 </section>
 {% include "_cta.html" %}

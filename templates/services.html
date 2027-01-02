@@ -8,6 +8,9 @@
   <p class="lead">Four areas of work, each starting from the problem you need solved.</p>
 </section>
 </div>
+<nav class="wrap jump" aria-label="On this page">
+  {% for s in services %}<a href="#{{ s.id }}">{{ s.name }}</a>{% endfor %}<a href="#how-we-work">How we work</a>
+</nav>
 {% for s in services %}
 <section class="wrap split section" id="{{ s.id }}">
   <div>{{ icon(s.icon) }}<h2>{{ s.name }}</h2><p>{{ s.summary }}</p></div>
