@@ -1,0 +1,33 @@
+name: Publish to Hostinger
+on:
+  workflow_dispatch:   # run by hand, so the live site only changes when you choose
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://azdigitgroup.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest
+      - run: python freeze.py
+      - run: echo "ErrorDocument 404 /404.html" > build/.htaccess
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Upload over encrypted FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          connect="set cmd:fail-exit true; set ftp:ssl-force true; set ftp:ssl-protect-data true; open --env-password -u \"$FTP_USERNAME\" \"$FTP_SERVER\";"
+          # Some FTP accounts start inside public_html, others one level above it.
+          target=.
+          if lftp -c "$connect cd public_html" >/dev/null 2>&1; then target=public_html; fi
+          lftp -c "$connect mirror --reverse --verbose build/ $target"

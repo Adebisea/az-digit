@@ -31,3 +31,8 @@ WhatsApp key: see https://www.callmebot.com/blog/free-api-whatsapp-messages/ (pe
 After updating `Code.gs`: Deploy > Manage deployments > edit > Version: New version > Deploy. The URL stays the same.
 
 `SITE_URL` in `config.py` is used to build every link. Change it in the same commit as any domain move.
+
+## Publish to Hostinger
+Add repository secrets `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`, then run
+Actions > Publish to Hostinger > Run workflow. It builds for https://azdigitgroup.com and
+uploads to the web folder. It overwrites files with the same names and deletes nothing.
