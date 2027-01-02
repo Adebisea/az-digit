@@ -1,12 +1,21 @@
 name: Publish to Hostinger
+# Builds the site and puts the finished files on the "hostinger" branch,
+# which Hostinger's Git integration deploys to the subdomain.
 on:
-  workflow_dispatch:   # run by hand, so the live site only changes when you choose
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: hostinger
+  cancel-in-progress: true
 
 jobs:
   publish:
+    if: vars.SITE_URL != ''
     runs-on: ubuntu-latest
     env:
       SITE_URL: ${{ vars.SITE_URL }}   # the subdomain, e.g. https://it.azdigitgroup.com
@@ -26,23 +35,16 @@ jobs:
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest
       - run: python freeze.py
-      - run: echo "ErrorDocument 404 /404.html" > build/.htaccess && touch build/.azdigit-site
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-      - name: Upload over encrypted FTP
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      - run: echo "ErrorDocument 404 /404.html" > build/.htaccess
+      - name: Put the built site on the hostinger branch
         run: |
-          connect="set cmd:fail-exit true; set ftp:ssl-force true; set ftp:ssl-protect-data true; open --env-password -u \"$FTP_USERNAME\" \"$FTP_SERVER\";"
-          # The FTP account must open directly inside the subdomain's own folder.
-          # Stop if it looks like it can see, or is, another website.
-          files=$(lftp -c "$connect cls -1 -a")
-          names=$(echo "$files" | sed 's|/$||; s|.*/||')
-          if echo "$names" | grep -qxE 'public_html|domains'; then
-            echo "This FTP account is above the website folder. Use one limited to the subdomain folder."; exit 1
-          fi
-          if ! echo "$names" | grep -qx '.azdigit-site' && echo "$names" | grep -qxE 'index\.(html|php)'; then
-            echo "This folder already holds another website. Nothing was uploaded."; exit 1
-          fi
-          lftp -c "$connect mirror --reverse --verbose build/ ."
+          remote=$(git remote get-url origin)
+          auth=$(git config --get http.https://github.com/.extraheader || true)
+          cd build
+          git init -q -b hostinger
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          if [ -n "$auth" ]; then git config http.https://github.com/.extraheader "$auth"; fi
+          git add -A
+          git commit -qm "Built from $GITHUB_SHA"
+          git push -f "$remote" hostinger

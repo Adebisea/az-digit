@@ -34,7 +34,9 @@ After updating `Code.gs`: Deploy > Manage deployments > edit > Version: New vers
 
 ## Publish to Hostinger (subdomain only)
 The main site, azdigitgroup.com, is separate and must not be touched.
-1. Create the subdomain in hPanel, then an FTP account limited to that subdomain's folder.
-2. In GitHub add secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` and the variable
-   `SITE_URL` (for example `https://it.azdigitgroup.com`).
-3. Run Actions > Publish to Hostinger. The folder should be empty the first time.
+1. In GitHub add the Actions variable `SITE_URL` (for example `https://it.azdigitgroup.com`).
+2. Run Actions > Publish to Hostinger. This creates the `hostinger` branch.
+3. In hPanel, on the subdomain website: Advanced > Git, this repository, branch `hostinger`,
+   source `./`, root `public_html`. Never connect it to the main website: a deployment
+   deletes files that are not in the branch.
+After that, every push to `main` updates the site.
