@@ -4,7 +4,7 @@
 {% block content %}
 <article class="wrap intro">
   <h1>{{ article.title }}</h1>
-  <p>{{ name }} | {{ article.date }}</p>
+  <p>{{ name }} | {{ article.shown_date }}</p>
   {{ article.body|safe }}
 </article>
 {% endblock %}

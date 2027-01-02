@@ -149,3 +149,9 @@ footer { border-top-color: var(--gold); }
 .intro h2 { font-size: 1.35rem; margin-top: 1.5rem; }
 article.intro { border-bottom: 0; }
 article.intro li { max-width: 62ch; margin-bottom: .4rem; }
+.post { max-width: 46rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+.post:first-child { border-top: 0; padding-top: 0; }
+.post h2 { font-size: 1.5rem; margin-bottom: .3rem; }
+.post h2 a { text-decoration: none; }
+.post .date { color: var(--muted); font-size: .85rem; }
+.post .more { font-weight: 600; }

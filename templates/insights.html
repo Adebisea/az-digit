@@ -9,7 +9,12 @@
 </section>
 </div>
 <section class="wrap section">
-  {% for a in articles %}<article><h2><a href="{{ url_for('insight', slug=a.slug) }}">{{ a.title }}</a></h2><p>{{ a.summary }}</p></article>
+  {% for a in articles %}<article class="post">
+    <h2><a href="{{ url_for('insight', slug=a.slug) }}">{{ a.title }}</a></h2>
+    <p class="date">{{ a.shown_date }}</p>
+    {{ a.excerpt|safe }}
+    <p><a class="more" href="{{ url_for('insight', slug=a.slug) }}" aria-label="Read more: {{ a.title }}">Read more</a></p>
+  </article>
   {% else %}<p>No articles have been published yet.</p>{% endfor %}
 </section>
 {% endblock %}
