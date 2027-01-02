@@ -75,7 +75,7 @@ FOUNDER = {
     "bio": [
         "Abdulazeez Oluti is a business transformation consultant and project controls specialist whose experience spans economics, business research, business intelligence, strategic development, digital solutions and infrastructure programme delivery.",
         "With a BSc in Economics from Lead City University, Nigeria, and an MSc in Economics from Near East University, Northern Cyprus, Abdulazeez brings an analytical, commercially minded and evidence-led approach to helping organisations understand their challenges, improve performance and identify opportunities for sustainable growth.",
-        "His professional journey began in 2012 with client-funded academic and business research. Over the years, he has undertaken approximately 60 research assignments across economics, healthcare, social care and related disciplines, applying qualitative, quantitative and mixed-method approaches. This foundation developed his ability to investigate complex issues, interpret information and translate research findings into useful insights.",
+        "His professional journey began in 2012 with client-funded academic and business research. Over the years, he has undertaken approximately 60 research projects across economics, healthcare, social care and related disciplines, applying qualitative, quantitative and mixed-method approaches. This foundation developed his ability to investigate complex issues, interpret information and translate research findings into useful insights.",
         "From 2016, his experience broadened into business intelligence, business development, operational support, strategic content development and professional programme delivery. Through collaborative engagements with Z-Edge and Real Talk with Kike, he contributed to approximately 20 training and consultancy projects, supporting the development of research-led training materials, institutional programmes, communication strategies, management reports and post-training evaluations. His contributions included work associated with organisations and institutions in Nigeria’s public and corporate sectors.",
         "He also brings substantial professional experience in the UK infrastructure and construction sectors. His project planning and controls work has involved major programmes and complex projects across water, healthcare, education, aviation and rail. In his current programme role, he supports planning governance and programme assurance across more than 23 capital delivery projects within Southern Water’s AMP7 and AMP8 programmes, covering a portfolio valued at over £320 million.",
         "His project experience includes contributing to a 21% acceleration in project close-out through forensic delay analysis and programme intervention on a hospital upgrade project. On a rail infrastructure assignment, he identified an opportunity to use available programme float to avoid an estimated £2.6 million delay cost, equivalent to 9.7% of the project budget.",
@@ -85,18 +85,9 @@ FOUNDER = {
         "His ambition is to build AZDIGIT GROUP into a trusted international partner for businesses seeking to transform how they operate, make decisions and grow."
     ],
     "figures": [
-        [
-            "About 60",
-            "research assignments since 2012"
-        ],
-        [
-            "About 20",
-            "training and consultancy projects, in collaboration"
-        ],
-        [
-            "23+",
-            "capital delivery projects supported in his current programme role"
-        ]
+        ["~60", "research projects delivered since 2012"],
+        ["~20", "training and consultancy projects contributed to"],
+        ["23+", "capital delivery projects supported in his current role"]
     ]
 }
 

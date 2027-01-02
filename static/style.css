@@ -128,3 +128,5 @@ footer { border-top-color: var(--gold); }
 .figures dd { margin: 0; font-size: .9rem; color: var(--muted); }
 .portrait { width: 100%; max-width: 18rem; border-radius: 3px; margin-bottom: 1rem; }
 @media (max-width: 860px) { .intro.hero { grid-template-columns: 1fr; } }
+.brand img { display: block; height: 3rem; width: auto; }
+.top { align-items: center; }
