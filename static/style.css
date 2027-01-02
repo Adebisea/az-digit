@@ -1,10 +1,10 @@
 :root {
   --paper: #fbfaf8;
   --white: #ffffff;
-  --ink: #13294b;
+  --ink: #002456;
   --muted: #526371;
-  --navy: #13294b;
-  --gold: #c29845;
+  --navy: #002456;
+  --gold: #e8981d;
   --tint: #eef1f6;
   --line: #d3dad9;
   --serif: "Newsreader", Georgia, serif;
@@ -105,7 +105,7 @@ h2 { color: var(--navy); }
 .band h2 { color: var(--white); }
 .band .button.light { background: var(--gold); border-color: var(--gold); color: var(--navy); }
 .band .button.light:hover { background: var(--white); border-color: var(--white); }
-.button:hover { background: #23457a; border-color: #23457a; }
+.button:hover { background: #0a3a7a; border-color: #0a3a7a; }
 .channels a:hover { background: var(--navy); }
 footer { border-top-color: var(--gold); }
 .skip:focus { z-index: 20; }
@@ -155,3 +155,9 @@ article.intro li { max-width: 62ch; margin-bottom: .4rem; }
 .post h2 a { text-decoration: none; }
 .post .date { color: var(--muted); font-size: .85rem; }
 .post .more { font-weight: 600; }
+
+/* White header so the logo shows in its own colours */
+.top-bar { background: var(--white); border-bottom-color: var(--gold); }
+.top { padding-block: .9rem; }
+.top nav a { color: var(--navy); font-weight: 500; }
+.brand img { height: 3.6rem; max-width: 100%; }
