@@ -2,42 +2,20 @@
 {% block title %}Services{% endblock %}
 {% block description %}AI automation, websites and hosting, business intelligence, research and feasibility studies.{% endblock %}
 {% block content %}
+<div class="intro-band">
 <section class="wrap intro">
   <h1>Services</h1>
   <p class="lead">Four areas of work, each starting from the problem you need solved.</p>
 </section>
+</div>
 {% for s in services %}
 <section class="wrap split section" id="{{ s.id }}">
-  <div><h2>{{ s.name }}</h2><p>{{ s.summary }}</p></div>
+  <div>{{ icon(s.icon) }}<h2>{{ s.name }}</h2><p>{{ s.summary }}</p></div>
   <div class="services">
     <div><h3>Problems we address</h3><ul class="lines">{% for x in s.problems %}<li>{{ x }}</li>{% endfor %}</ul></div>
     <div><h3>What you receive</h3><ul class="lines">{% for x in s.deliverables %}<li>{{ x }}</li>{% endfor %}</ul></div>
   </div>
 </section>
-{% if s.id == "ai-automation" %}
-<section class="wrap section">
-      <div class="ledger" id="ledger">
-        <h2>What changes when a task is automated</h2>
-        <div class="tabs" role="group" aria-label="Choose a task">
-          {% for ex in examples %}
-          <button type="button" data-task="{{ ex.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ ex.name }}</button>
-          {% endfor %}
-        </div>
-        {% for ex in examples %}
-        <div class="task" data-panel="{{ ex.id }}">
-          <div>
-            <h3>By hand</h3>
-            <ul class="manual">{% for s in ex.by_hand %}<li>{{ s }}</li>{% endfor %}</ul>
-          </div>
-          <div>
-            <h3>Automated</h3>
-            <ul class="auto">{% for s in ex.automated %}<li>{{ s }}</li>{% endfor %}</ul>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-</section>
-{% endif %}
 {% endfor %}
 {% include "_cta.html" %}
 {% endblock %}

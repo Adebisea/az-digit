@@ -1,15 +1,5 @@
 document.documentElement.classList.add("js");
 
-const tabs = document.querySelectorAll("[data-task]");
-const panels = document.querySelectorAll("[data-panel]");
-
-function show(id) {
-  tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.task === id)));
-  panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
-}
-tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.task)));
-if (tabs.length) show(tabs[0].dataset.task);
-
 // One button. With an endpoint, the script behind it delivers everywhere.
 // Without one, the message opens in WhatsApp (or email).
 const form = document.getElementById("enquiry");

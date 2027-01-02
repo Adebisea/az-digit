@@ -2,14 +2,24 @@
 {% block title %}Business Transformation Consultancy{% endblock %}
 {% block description %}We help SMEs scale by improving processes, automating workflows, building the right digital tools and using data to make better decisions.{% endblock %}
 {% block content %}
-<section class="wrap intro">
+<div class="intro-band">
+<section class="wrap intro hero">
+  <div>
   <h1>We help growing businesses work better and decide with confidence.</h1>
   <p class="lead">{{ name }} is a business transformation consultancy. We help SMEs scale by improving processes, automating workflows, building the right digital tools and using data to make better decisions.</p>
   <p class="actions">
     <a class="button" href="{{ booking_url or url_for('contact') ~ '?need=consultation' }}">Book a Consultation</a>
     <a href="{{ url_for('contact') }}?need=diagnostic">Request a Business Diagnostic</a>
   </p>
+  </div>
+  <svg class="art" viewBox="0 0 400 320" aria-hidden="true">
+    <g class="grid"><path d="M20 70H380M20 140H380M20 210H380M20 280H380"/></g>
+    <g class="noise"><circle cx="40" cy="205" r="5"/><circle cx="62" cy="262" r="4"/><circle cx="84" cy="168" r="3"/><circle cx="98" cy="236" r="5"/><circle cx="52" cy="130" r="3"/><circle cx="130" cy="262" r="3"/><circle cx="122" cy="148" r="4"/><circle cx="154" cy="228" r="3"/></g>
+    <path class="trend" d="M40 262L110 236L170 190L232 172L300 108L366 44"/>
+    <g class="nodes"><circle cx="170" cy="190" r="8"/><circle cx="232" cy="172" r="8"/><circle cx="300" cy="108" r="8"/><circle cx="366" cy="44" r="11"/></g>
+  </svg>
 </section>
+</div>
 <section class="wrap split section">
   <h2>Sound familiar?</h2>
   <ul class="lines">{% for c in challenges %}<li>{{ c }}</li>{% endfor %}</ul>
@@ -18,8 +28,17 @@
   <h2>What we do</h2>
   <div class="services">
     {% for s in services %}
-    <article><h3><a href="{{ url_for('services') }}#{{ s.id }}">{{ s.name }}</a></h3><p>{{ s.summary }}</p></article>
+    <article>{{ icon(s.icon) }}<h3><a href="{{ url_for('services') }}#{{ s.id }}">{{ s.name }}</a></h3><p>{{ s.summary }}</p></article>
     {% endfor %}
+  </div>
+</section>
+<section class="wrap split section">
+  <h2>Founder-led</h2>
+  <div>
+    <h3>{{ founder.name }}</h3>
+    <p>{{ founder.role }}. An economist with experience in research, business intelligence and UK infrastructure programme delivery.</p>
+    {% include "_figures.html" %}
+    <p><a href="{{ url_for('about') }}#founder">Read his background</a></p>
   </div>
 </section>
 {% include "_cta.html" %}

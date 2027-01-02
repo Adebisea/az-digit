@@ -53,7 +53,7 @@ def shared():
 
 @app.route("/")
 def home():
-    return render_template("home.html", services=content.SERVICES, challenges=content.CHALLENGES)
+    return render_template("home.html", services=content.SERVICES, challenges=content.CHALLENGES, founder=content.FOUNDER)
 
 
 @app.route("/about/")
@@ -63,7 +63,7 @@ def about():
 
 @app.route("/services/")
 def services():
-    return render_template("services.html", services=content.SERVICES, examples=content.EXAMPLES)
+    return render_template("services.html", services=content.SERVICES)
 
 
 @app.route("/business-diagnostics/")

@@ -1,75 +1,9 @@
 """Page copy that is repeated in a list. Edit here, commit, and the site redeploys."""
 
-EXAMPLES = [
-    {
-        "id": "invoices",
-        "name": "Invoices",
-        "by_hand": [
-            "Copy order details into an invoice template",
-            "Export it and attach it to an email",
-            "Remember who has not paid",
-            "Write each reminder yourself",
-        ],
-        "automated": [
-            "A new order creates the invoice",
-            "The customer receives it at once",
-            "Unpaid invoices are tracked for you",
-            "Reminders go out on the dates you choose",
-        ],
-    },
-    {
-        "id": "reports",
-        "name": "Reports",
-        "by_hand": [
-            "Collect figures from several spreadsheets",
-            "Paste them into one sheet",
-            "Fix formulas and formatting",
-            "Send the report when you find time",
-        ],
-        "automated": [
-            "Figures are pulled from each source",
-            "Totals are calculated the same way every time",
-            "The report is laid out for you",
-            "It arrives on schedule",
-        ],
-    },
-    {
-        "id": "data-entry",
-        "name": "Data entry",
-        "by_hand": [
-            "Read each form or message",
-            "Type the details into your records",
-            "Check for typos and duplicates",
-            "Chase missing information",
-        ],
-        "automated": [
-            "Form answers go straight into your records",
-            "Required fields are checked on entry",
-            "Likely duplicates are flagged",
-            "You review only the exceptions",
-        ],
-    },
-    {
-        "id": "follow-ups",
-        "name": "Follow-ups",
-        "by_hand": [
-            "Scroll through chats to find new enquiries",
-            "Reply one person at a time",
-            "Note who to contact again",
-            "Lose a few along the way",
-        ],
-        "automated": [
-            "Each enquiry is logged as it arrives",
-            "An acknowledgement is sent straight away",
-            "Follow-ups by WhatsApp or email are scheduled",
-            "You step in when a person is needed",
-        ],
-    },
-]
-
 SERVICES = [
     {
         "id": "ai-automation",
+        "icon": "workflow",
         "name": "AI Automation",
         "summary": "Find the right tasks to automate, then put AI-enabled tools and workflows to work.",
         "problems": ["Staff time lost to repetitive tasks", "Slow or missed follow-ups", "Work that depends on one person remembering"],
@@ -77,6 +11,7 @@ SERVICES = [
     },
     {
         "id": "websites",
+        "icon": "globe",
         "name": "Website Creation and Hosting",
         "summary": "Professional websites and digital platforms that build trust and make you easy to reach.",
         "problems": ["No website, or one that no longer reflects the business", "Customers struggle to find or contact you", "Nobody is looking after hosting and updates"],
@@ -84,6 +19,7 @@ SERVICES = [
     },
     {
         "id": "business-intelligence",
+        "icon": "chart-column",
         "name": "Business Intelligence",
         "summary": "Turn business information into insight you can act on.",
         "problems": ["Figures scattered across files and systems", "Reports that arrive too late to help", "Decisions made without clear measures"],
@@ -91,6 +27,7 @@ SERVICES = [
     },
     {
         "id": "research",
+        "icon": "search",
         "name": "Business Research and Feasibility Studies",
         "summary": "Evidence to support a decision before you commit money to it.",
         "problems": ["A new product, market or venture with unknowns", "Little reliable information about the sector", "Investors or partners asking for proof"],
@@ -129,9 +66,39 @@ VALUES = [
     ("Plain spoken", "We explain things without jargon."),
 ]
 
-# Shown on the About page only when "name" is filled in. Keep every claim accurate, and
-# separate personal or collaborative experience from AZDIGIT GROUP projects.
-FOUNDER = {"name": "", "role": "Founder", "bio": [], "experience": []}
+# The founder's personal and collaborative experience, not AZDIGIT GROUP projects.
+# "photo" is a file name inside static/, for example "founder.jpg". Empty: no photo.
+FOUNDER = {
+    "name": "Abdulazeez Oluti",
+    "role": "Founder & Principal Consultant",
+    "photo": "",
+    "bio": [
+        "Abdulazeez Oluti is a business transformation consultant and project controls specialist whose experience spans economics, business research, business intelligence, strategic development, digital solutions and infrastructure programme delivery.",
+        "With a BSc in Economics from Lead City University, Nigeria, and an MSc in Economics from Near East University, Northern Cyprus, Abdulazeez brings an analytical, commercially minded and evidence-led approach to helping organisations understand their challenges, improve performance and identify opportunities for sustainable growth.",
+        "His professional journey began in 2012 with client-funded academic and business research. Over the years, he has undertaken approximately 60 research assignments across economics, healthcare, social care and related disciplines, applying qualitative, quantitative and mixed-method approaches. This foundation developed his ability to investigate complex issues, interpret information and translate research findings into useful insights.",
+        "From 2016, his experience broadened into business intelligence, business development, operational support, strategic content development and professional programme delivery. Through collaborative engagements with Z-Edge and Real Talk with Kike, he contributed to approximately 20 training and consultancy projects, supporting the development of research-led training materials, institutional programmes, communication strategies, management reports and post-training evaluations. His contributions included work associated with organisations and institutions in Nigeria’s public and corporate sectors.",
+        "He also brings substantial professional experience in the UK infrastructure and construction sectors. His project planning and controls work has involved major programmes and complex projects across water, healthcare, education, aviation and rail. In his current programme role, he supports planning governance and programme assurance across more than 23 capital delivery projects within Southern Water’s AMP7 and AMP8 programmes, covering a portfolio valued at over £320 million.",
+        "His project experience includes contributing to a 21% acceleration in project close-out through forensic delay analysis and programme intervention on a hospital upgrade project. On a rail infrastructure assignment, he identified an opportunity to use available programme float to avoid an estimated £2.6 million delay cost, equivalent to 9.7% of the project budget.",
+        "Combining this practical delivery experience with his background in economics, research and business intelligence, Abdulazeez approaches business challenges from both strategic and operational perspectives. He understands the importance of examining the underlying evidence, evaluating commercial implications, improving processes and ensuring that proposed solutions can be implemented effectively.",
+        "As Founder and Principal Consultant of AZDIGIT GROUP, he is building an internationally oriented business transformation consultancy that helps organisations identify opportunities, overcome operational challenges and achieve sustainable growth. The group’s approach brings together business diagnostics, strategic advisory, AI automation, digital solutions, data intelligence and research, supported by a network of specialist delivery partners where required.",
+        "His guiding philosophy is straightforward: understand the business before recommending solutions, establish the evidence before making decisions, and focus on practical improvements that create measurable value.",
+        "His ambition is to build AZDIGIT GROUP into a trusted international partner for businesses seeking to transform how they operate, make decisions and grow."
+    ],
+    "figures": [
+        [
+            "About 60",
+            "research assignments since 2012"
+        ],
+        [
+            "About 20",
+            "training and consultancy projects, in collaboration"
+        ],
+        [
+            "23+",
+            "capital delivery projects supported in his current programme role"
+        ]
+    ]
+}
 
 NEEDS = {
     "consultation": "Book a consultation",

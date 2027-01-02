@@ -2,10 +2,12 @@
 {% block title %}About{% endblock %}
 {% block description %}Our purpose, approach and values.{% endblock %}
 {% block content %}
+<div class="intro-band">
 <section class="wrap intro">
   <h1>About {{ name }}</h1>
   <p class="lead">We help businesses identify opportunities, overcome operational challenges and achieve sustainable growth through better processes, digital solutions, AI and business intelligence.</p>
 </section>
+</div>
 <section class="wrap split section">
   <h2>Our approach</h2>
   <div>
@@ -17,15 +19,16 @@
   <h2>What we value</h2>
   <div class="services">{% for title, text in values %}<article><h3>{{ title }}</h3><p>{{ text }}</p></article>{% endfor %}</div>
 </section>
-{% if founder.name %}
-<section class="wrap split section">
-  <h2>{{ founder.role }}</h2>
+<section class="wrap split section" id="founder">
   <div>
-    <h3>{{ founder.name }}</h3>
+    {% if founder.photo %}<img class="portrait" src="{{ url_for('static', filename=founder.photo) }}" alt="{{ founder.name }}">{% endif %}
+    <h2>{{ founder.name }}</h2>
+    <p>{{ founder.role }}</p>
+  </div>
+  <div>
+    {% include "_figures.html" %}
     {% for p in founder.bio %}<p>{{ p }}</p>{% endfor %}
-    {% if founder.experience %}<ul class="lines">{% for e in founder.experience %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
   </div>
 </section>
-{% endif %}
 {% include "_cta.html" %}
 {% endblock %}
